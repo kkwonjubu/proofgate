@@ -6,14 +6,14 @@
 These terms are between you and KWON OH YOUNG (individual developer) ("we"), the developer of ProofGate. Atlassian is not a party to these terms. By installing or using ProofGate, you agree to these terms. If you install ProofGate for your organization, you confirm that you may accept them on its behalf.
 
 ## 1. What ProofGate does
-ProofGate is a Jira Cloud app built on Atlassian Forge. For work items that have completion criteria, it checks the evidence submitted against those criteria and against the Jira facts it can read, blocks or reverses moving the work item to Done until the check passes or a project admin grants an override, and sends back what is still missing.
+ProofGate is a Jira Cloud app built on Atlassian Forge. For work items that have completion criteria, it checks the evidence submitted against those criteria and against the Jira facts it can read, blocks, or tries to reverse, moving the work item to a status in Jira's Done category until the check passes or a project admin grants an override, and sends back what is still missing.
 
-You may use ProofGate on the Jira Cloud sites where it is installed. It can be used by people who have permission to use those sites, within the permissions they have there.
+You may use ProofGate on the Jira Cloud sites where it is installed. What each person can do depends on their Jira permissions: saving completion criteria needs permission to edit the work item, and submitting evidence needs permission to transition it. Granting an override needs project admin permission and permission to add a comment, because ProofGate records the override as a comment by that admin; removing an override needs project admin permission. To check Jira-based criteria, ProofGate reads linked work items and sub-tasks with its own access; the Privacy Policy explains what it shows.
 
 ## 2. What ProofGate does not do
-- **ProofGate does not run your code, tests or builds.** Its results depend on the evidence that people or agents submit and on the Jira data it can read. A "Verified" result means the submitted evidence met the checks; it does not guarantee that the work is correct, complete or safe.
-- ProofGate only checks work items that have completion criteria. Moving a work item back after it reached Done works only when your workflow has a transition back to the previous status; adding ProofGate's workflow rule is the reliable way to block completion.
-- ProofGate runs on Atlassian's platform and within its usage limits. If those limits are reached, or if Atlassian's services are unavailable or change, ProofGate may be slow or fail.
+- **ProofGate does not run your code, tests or builds.** Its results depend on the evidence that people or agents submit and on the Jira data it can read. A "Verified" or "Passed" result means the submitted evidence met the checks ("Passed" means that some results come only from the submitter's report); neither guarantees that the work is correct, complete or safe.
+- ProofGate only checks work items that have completion criteria. If you add ProofGate's validator to a workflow transition, Jira blocks that transition for a work item with completion criteria unless the latest check on the current criteria passed or a project admin override applies. Separately, when a work item with completion criteria reaches a status in Jira's Done category without meeting these conditions, ProofGate tries to move it back; this works only when the workflow has a transition back to the previous status and Jira accepts the move.
+- ProofGate runs on Atlassian's platform and within its usage limits. If those limits are reached, or if Atlassian's services are unavailable or change, ProofGate may be slow or fail. If ProofGate cannot read the stored records it needs to decide completion, it does not move work items back, and a transition that has ProofGate's validator is blocked.
 - Do not rely on ProofGate as the only control for security, safety, legal or compliance decisions.
 
 ## 3. Your responsibilities
@@ -28,7 +28,7 @@ ProofGate can be used from Atlassian Rovo and through MCP tools with AI tools yo
 How ProofGate stores and uses data is described in the ProofGate Privacy Policy: https://github.com/kkwonjubu/proofgate/blob/main/PRIVACY.md.
 
 ## 6. Price and support
-There is no charge for using ProofGate. Your Jira, Atlassian Rovo and any AI tools you connect may have their own fees, which are separate from ProofGate. We may answer questions sent to the contact below, but we do not promise support, response times or availability.
+There is currently no charge for using ProofGate. Your Jira, Atlassian Rovo and any AI tools you connect may have their own fees, which are separate from ProofGate. We may answer questions sent to the contact below, but we do not promise support, response times or availability.
 
 ## 7. No warranty
 ProofGate is provided "as is" and "as available". To the extent permitted by law, we make no warranties of any kind, including that ProofGate will be error-free, uninterrupted or fit for a particular purpose.
@@ -37,9 +37,11 @@ ProofGate is provided "as is" and "as available". To the extent permitted by law
 To the extent permitted by law, we are not liable for any indirect or consequential loss, or for loss of data, work or profits, arising from your use of ProofGate, including decisions made because of a ProofGate result.
 
 ## 9. Changes and ending
-- We may change these terms. If we change them in a material way, we will publish the updated terms at the address above with a short summary of what changed and a new effective date before the change applies. If you do not accept the changed terms, stop using ProofGate and uninstall it.
+- We may change these terms. If we change them in a material way, we will publish the updated terms at the address above with a short summary of what changed and a new effective date — before the change applies where we can, or as soon as possible afterwards if a change must be made at once for security or legal reasons. If you do not accept the changed terms, stop using ProofGate and uninstall it.
 - We may stop offering ProofGate. If we do, we will post a notice at the address of these terms.
 - You can stop using ProofGate at any time by uninstalling it. What happens to stored data after uninstalling is described in the Privacy Policy.
 
 ## 10. Contact
 kkwonjubu@gmail.com
+
+**2026-12-05 — what changed:** Section 1 now says which Jira permissions each action needs and that ProofGate acts on statuses in Jira's Done category; section 2 explains "Passed", when the workflow validator blocks a transition, when ProofGate tries to move a work item back, and what happens if ProofGate cannot read its stored records; section 6 says "currently"; section 9 explains when changes are published.
