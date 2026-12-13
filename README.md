@@ -30,6 +30,17 @@ ProofGate is a Forge app for Jira. Here is what it does.
 
 A Done gate checks one work item at a time. ProofGate also looks forward. When a person or an AI agent starts a work item that is blocked by a Done work item, meaning they open its ProofGate panel or ask for its task brief, ProofGate checks what it has on record for that blocker. If there is no pass on the latest attempt for the current criteria, ProofGate warns when a project admin override is on record for those criteria or that attempt failed or could not be verified. The warning comes first, where the next person or agent looks: at the top of the issue panel and as the first line of the task brief returned over MCP or in Rovo. ProofGate states only what it has confirmed. When it has no current record, the viewer lacks permission to open the blocker, or the blocker is not Done, it stays quiet instead of guessing.
 
+## Where ProofGate works
+
+| Where | What it does there |
+|---|---|
+| **Issue panel** | A team saves completion criteria and submits evidence here. Each criterion shows Passed, Evidence missing, Contradicted or Could not verify, and the panel keeps "Submitter said (not checked)" apart from what ProofGate read. When the "Foundation not proven" condition applies, the notice appears at the top. |
+| **Rovo agent** | The ProofGate agent in Rovo is one of the three paths for evidence, and every path goes through the same evidence check. The task brief it returns starts with the same warning when the "Foundation not proven" condition applies. |
+| **MCP tools** | Two tools exposed through Atlassian's MCP server let a coding agent send evidence through the same check and receive the task brief. Exposing the tools to external MCP clients is a preview feature that an admin has to turn on for each site. |
+| **Admin page** | Two buttons create sample work items, one for the Done gate and one for the foundation notice. The page also shows, per project, whether ProofGate has seen its workflow rule at work. |
+| **Workflow rule on the transition into Done** | Once a Jira admin adds it, Jira refuses that transition for a work item with completion criteria until a new check passes or a project admin allows completion with a written reason. |
+| **Trigger** | When a work item with completion criteria moves into Jira's Done category from another status category without a passing check for the current criteria or a valid project-admin override, it tries to move the work item back to its previous status; this works only when the workflow has a transition back. |
+
 ## How it works
 
 1. **Save the criteria.** A team writes the completion criteria for a work item in the ProofGate issue panel.
